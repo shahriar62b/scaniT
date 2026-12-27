@@ -2,7 +2,7 @@
 
 # scaniT
 
-A free, offline document scanner for Android, iOS, Windows, macOS and Linux. Take a photo of a document or import an image, straighten and clean it up, and save it as a PDF or JPG.
+A free, offline document scanner for Android and Windows. Take a photo of a document or import an image, straighten and clean it up, and save it as a PDF or JPG.
 
 No account, ads, watermark, page limit or cloud upload. Your scans stay on your device.
 
@@ -12,10 +12,11 @@ Get the latest version from the [releases page](https://github.com/shahriar62b/s
 
 - **Android 7 or newer, 64-bit:** open the `.apk` file on your phone and allow installing from your browser when asked
 - **Windows 10 or 11:** run `windows-setup.exe`. It is not signed with a paid certificate, so Windows may warn you: choose **More info**, then **Run anyway**
+- **iPhone:** not available yet. A web version is planned
 
 scaniT tells you when a new version is out, shows what changed, and installs it if you agree.
 
-> **Status: version 1 is written and runs on Windows.** It also builds, installs and starts on Android, but its features are not tested there yet. The other platforms have not been built. The [roadmap](#roadmap) shows what is done.
+> **Status: version 1 is released and tested on Android and Windows.** The code can also target iOS, macOS and Linux, but those have not been built or tested. The [roadmap](#roadmap) shows what is done.
 
 ## Why
 
@@ -37,9 +38,11 @@ Most scanner apps put basic features behind a subscription, stamp a watermark on
 - **Share and print:** send PDFs or JPGs to WhatsApp, Messenger, Drive or any other app through the system share sheet, or print them
 - **Camera help:** tap to focus, and a warning when a photo looks blurry
 - **App lock:** optional, using the device's fingerprint, face or PIN. scaniT locks after a minute away
+- **Updates:** a quiet notice in the app when a new version is out, with its changelog
 
 ### Later
 
+- A web version (PWA) for iPhone
 - OCR in English and Bangla, with searchable PDFs
 - Merge and split PDFs
 - Signatures and annotations
@@ -50,7 +53,7 @@ Most scanner apps put basic features behind a subscription, stamp a watermark on
 
 | Platform | Camera scan | Import images | Export PDF |
 |---|---|---|---|
-| Android | Untested | Untested | Untested |
+| Android | Yes | Yes | Yes |
 | iOS | Untested | Untested | Untested |
 | Windows | Later (webcam) | Yes | Yes |
 | macOS | Later (webcam) | Untested | Untested |
@@ -141,7 +144,7 @@ flutter build macos --release     # on macOS
 flutter build linux --release     # on Linux
 ```
 
-To install on your own Android phone, copy over `build/app/outputs/flutter-apk/app-release.apk` and open it. No Play Store account is needed.
+To install on your own Android phone, copy over `build/app/outputs/flutter-apk/app-release.apk` and open it. No Play Store account is needed. An APK you build yourself has a different signing key from the official one, so uninstall the official app first. That deletes its scans, so export them before.
 
 ## Project structure
 
@@ -167,7 +170,10 @@ lib/
 │   ├── storage_service.dart
 │   └── updater.dart
 └── data/                 # database and models
-test/
+test/                     # unit and widget tests
+integration_test/         # end-to-end test
+tool/                     # Windows installer and release script
+design/logo/              # logo, and the script that draws every icon
 ```
 
 Run image processing in a background isolate so the interface stays responsive.
@@ -183,7 +189,7 @@ documents/
 └── <document-id>/
     ├── originals/        # untouched photos
     ├── processed/        # cropped and filtered pages
-    └── exports/          # generated PDFs
+    └── exports/          # generated PDFs and JPGs
 ```
 
 Uninstalling the app can delete this folder, so export anything important first.
@@ -200,12 +206,13 @@ Scans are not encrypted by the app in version 1. The app lock keeps people out o
 ## Roadmap
 
 - [x] **1. Basic PDF:** import images, reorder them, export a PDF
-- [ ] **2. Scanning:** corner detection and perspective correction are done; camera capture is written but needs testing on a phone
+- [x] **2. Scanning:** camera capture, corner detection, perspective correction
 - [x] **3. Clean-up:** filters, rotation, shadow removal
 - [x] **4. Library:** saved documents, search, rename, share, print
 - [ ] **5. Desktop:** drag and drop, keyboard shortcuts and a Windows installer are done; macOS and Linux packages are not
 - [ ] **6. OCR:** English and Bangla text, searchable PDFs
 - [ ] **7. Extras:** merge and split, signatures, backup (app lock is done)
+- [ ] **8. iPhone:** a web version (PWA) that runs in the browser
 
 ## Releasing
 
