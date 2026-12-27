@@ -2,6 +2,10 @@
 
 Each version's section is shown inside the app when it offers the update.
 
+## 1.0.1
+
+- Now also installs on phones with 32-bit Android, including some Samsung Galaxy A models
+
 ## 1.0.0
 
 The first release.

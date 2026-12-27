@@ -10,7 +10,7 @@ No account, ads, watermark, page limit or cloud upload. Your scans stay on your 
 
 Download it from **[shahriar62b.github.io/scaniT](https://shahriar62b.github.io/scaniT/)**, or from the [releases page](https://github.com/shahriar62b/scaniT/releases/latest):
 
-- **Android 7 or newer, 64-bit:** open the `.apk` file on your phone and allow installing from your browser when asked
+- **Android 7 or newer:** open the `.apk` file on your phone and allow installing from your browser when asked
 - **Windows 10 or 11:** run `windows-setup.exe`. It is not signed with a paid certificate, so Windows may warn you: choose **More info**, then **Run anyway**
 - **iPhone:** not available yet. A web version is planned
 
@@ -137,7 +137,7 @@ flutter run -d <device-id>
 ### Build
 
 ```bash
-flutter build apk --release --target-platform android-arm64   # Android, 64-bit phones
+flutter build apk --release --target-platform android-arm,android-arm64   # Android phones
 flutter build ipa --release       # iOS, on a Mac with signing set up
 flutter build windows --release   # on Windows
 flutter build macos --release     # on macOS

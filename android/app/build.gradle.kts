@@ -57,11 +57,12 @@ android {
     }
 }
 
-// Releases are built for 64-bit ARM. Some plugins still add libraries for other
-// processors, which would let the app install on phones where it cannot start.
+// Releases are built for 64-bit and 32-bit ARM. Many low-cost phones run 32-bit
+// Android even on a 64-bit processor. Some plugins also add libraries for x86,
+// which would let the app install on devices where it cannot start.
 androidComponents {
     onVariants(selector().withBuildType("release")) { variant ->
-        variant.packaging.jniLibs.excludes.addAll("lib/armeabi-v7a/**", "lib/x86/**", "lib/x86_64/**")
+        variant.packaging.jniLibs.excludes.addAll("lib/x86/**", "lib/x86_64/**")
     }
 }
 

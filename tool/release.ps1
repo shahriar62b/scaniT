@@ -35,7 +35,7 @@ if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory $out | Out-Null
 
 Invoke-Step 'Tests' { & $Flutter test -r failures-only }
-Invoke-Step 'Android' { & $Flutter build apk --release --target-platform android-arm64 }
+Invoke-Step 'Android' { & $Flutter build apk --release --target-platform android-arm,android-arm64 }
 Copy-Item build\app\outputs\flutter-apk\app-release.apk "$out\scaniT-$version-android.apk"
 Invoke-Step 'Windows' { & $Flutter build windows --release }
 $redist = Get-ChildItem "${env:ProgramFiles(x86)}\Microsoft Visual Studio\*\*\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" -Directory |
