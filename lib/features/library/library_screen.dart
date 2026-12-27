@@ -11,7 +11,9 @@ import '../capture/capture.dart';
 import '../capture/scan_type.dart';
 import '../../services/app_lock.dart';
 import '../document/document_screen.dart';
+import '../../services/updater.dart';
 import '../export/export_sheet.dart';
+import '../update/update_banner.dart';
 
 class LibraryScreen extends ConsumerStatefulWidget {
   const LibraryScreen({super.key});
@@ -57,6 +59,28 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     await _create(await getImages(context, type), type.layout);
   }
 
+  Updater get _updater => ref.read(updaterProvider);
+
+  Future<void> _checkForUpdates() async {
+    final result = await runWithProgress(context, 'Checking for updates',
+        (_) async => (release: await _updater.check()));
+    if (result == null || !mounted) return;
+    if (result.release case final release?) {
+      await offerUpdate(context, _updater, release);
+    } else {
+      showMessage(context, 'You have the latest version');
+    }
+  }
+
+  void _showAbout() => showAboutDialog(
+        context: context,
+        applicationName: 'scaniT',
+        applicationVersion: 'Version ${_updater.currentVersion}',
+        applicationIcon: Image.asset('assets/logo.png', width: 56),
+        applicationLegalese: 'Free and open source under the MIT License\n'
+            'github.com/shahriar62b/scaniT',
+      );
+
   Future<void> _toggleLock() async {
     final lock = ref.read(appLockProvider);
     final result = await lock.setEnabled(!lock.enabled);
@@ -87,17 +111,28 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       },
       child: Scaffold(
         appBar: AppBar(title: const Text('scaniT'), actions: [
-          if (AppLock.available)
-            PopupMenuButton<VoidCallback>(
-              tooltip: 'Settings',
-              onSelected: (action) => action(),
-              itemBuilder: (_) => [
+          PopupMenuButton<VoidCallback>(
+            tooltip: 'Settings',
+            onSelected: (action) => action(),
+            itemBuilder: (_) => [
+              if (AppLock.available)
                 CheckedPopupMenuItem(
                     checked: ref.read(appLockProvider).enabled,
                     value: _toggleLock,
                     child: const Text('App lock')),
+              if (Updater.supported) ...[
+                CheckedPopupMenuItem(
+                    checked: _updater.automatic,
+                    value: () => _updater.setAutomatic(!_updater.automatic),
+                    child: const Text('Check for updates daily')),
+                PopupMenuItem(
+                    value: _checkForUpdates,
+                    child: const Text('Check for updates now')),
               ],
-            ),
+              PopupMenuItem(
+                  value: _showAbout, child: const Text('About scaniT')),
+            ],
+          ),
         ]),
         floatingActionButton: hasCamera
             ? Column(mainAxisSize: MainAxisSize.min, children: [
@@ -120,12 +155,17 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 label: const Text('Import images')),
         body: ImageDropArea(
           onImages: _create,
-          child: library.when(
+          child: Column(children: [
+            const UpdateBanner(),
+            Expanded(
+              child: library.when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (error, _) =>
                 Center(child: Text('Could not open the library: $error')),
             data: _buildLibrary,
-          ),
+              ),
+            ),
+          ]),
         ),
       ),
     );

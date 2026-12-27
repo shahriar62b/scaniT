@@ -10,9 +10,24 @@ import 'package:localscan/data/document_repository.dart';
 import 'package:localscan/data/models.dart';
 import 'package:localscan/features/editor/corner_editor.dart';
 import 'package:localscan/services/app_lock.dart';
+import 'package:localscan/services/updater.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_lock_test.dart' show FakeAuthenticator;
+
+class _FakeUpdater extends Fake with ChangeNotifier implements Updater {
+  @override
+  Release? available;
+  @override
+  bool get automatic => true;
+  @override
+  String get currentVersion => '1.0.0';
+  @override
+  Future<void> skip(Release release) async {
+    available = null;
+    notifyListeners();
+  }
+}
 
 class _FakeRepository extends Fake implements DocumentRepository {}
 
@@ -25,12 +40,13 @@ DocumentSummary _summary(String name, int pages) {
 }
 
 Future<void> _pumpLibrary(WidgetTester tester, List<DocumentSummary> items,
-    {AppLock? lock}) async {
+    {AppLock? lock, Updater? updater}) async {
   await tester.pumpWidget(ProviderScope(
     overrides: [
       repositoryProvider.overrideWithValue(_FakeRepository()),
       appLockProvider
           .overrideWithValue(lock ?? AppLock(File('no_such_folder/app_lock'))),
+      updaterProvider.overrideWithValue(updater ?? _FakeUpdater()),
       libraryProvider.overrideWith((ref) => Stream.value(items)),
     ],
     child: const ScanitApp(),
@@ -71,6 +87,28 @@ void main() {
     expect(find.text('scaniT is locked'), findsNothing);
     expect(find.text('My NID'), findsOneWidget);
     expect(await lock.didPopRoute(), isFalse);
+  });
+
+  testWidgets('an update is offered quietly, with its changelog',
+      (tester) async {
+    final updater = _FakeUpdater()
+      ..available = Release(
+          version: '1.1.0',
+          notes: '- Faster scans',
+          fileName: 'x',
+          url: Uri(),
+          size: 1,
+          sha256: '');
+    await _pumpLibrary(tester, [_summary('Passport', 1)], updater: updater);
+    expect(find.text('Passport'), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    await tester.tap(find.text('scaniT 1.1.0 is available'));
+    await tester.pumpAndSettle();
+    expect(find.text('•  Faster scans'), findsOneWidget);
+    expect(find.text('Update'), findsOneWidget);
+    await tester.tap(find.text('Skip this version'));
+    await tester.pumpAndSettle();
+    expect(find.text('scaniT 1.1.0 is available'), findsNothing);
   });
 
   testWidgets('search filters by name', (tester) async {

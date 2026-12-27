@@ -49,6 +49,8 @@ dependencies:
   desktop_drop: ^0.8.4
   gal: ^3.0.2
   local_auth: ^3.0.4
+  package_info_plus: ^10.2.2
+  crypto: ^3.0.8
 
 dev_dependencies:
   integration_test:
@@ -75,6 +77,9 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  assets:
+    - assets/logo.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:

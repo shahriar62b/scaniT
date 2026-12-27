@@ -10,8 +10,9 @@ void showMessage(BuildContext context, String text) =>
 Future<T?> runWithProgress<T>(
   BuildContext context,
   String label,
-  Future<T> Function(void Function(int done, int total) onProgress) task,
-) async {
+  Future<T> Function(void Function(int done, int total) onProgress) task, {
+  bool percent = false,
+}) async {
   final text = ValueNotifier(label);
   final navigator = Navigator.of(context, rootNavigator: true);
   final route = DialogRoute<void>(
@@ -34,7 +35,11 @@ Future<T?> runWithProgress<T>(
   navigator.push(route);
   try {
     return await task((done, total) {
-      if (total > 1) text.value = '$label (${done + 1} of $total)';
+      if (percent) {
+        text.value = '$label (${done * 100 ~/ total}%)';
+      } else if (total > 1) {
+        text.value = '$label (${done + 1} of $total)';
+      }
     });
   } catch (error, stack) {
     debugPrint('$label failed: $error\n$stack');

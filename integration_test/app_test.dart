@@ -14,6 +14,7 @@ import 'package:localscan/features/editor/corner_editor.dart';
 import 'package:localscan/services/app_lock.dart';
 import 'package:localscan/services/export_service.dart';
 import 'package:localscan/services/storage_service.dart';
+import 'package:localscan/services/updater.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:opencv_dart/opencv.dart' as cv;
 import 'package:path/path.dart' as p;
@@ -66,6 +67,10 @@ void main() {
         repositoryProvider.overrideWithValue(repo),
         appLockProvider
             .overrideWithValue(AppLock(File(p.join(temp.path, 'app_lock')))),
+        updaterProvider.overrideWithValue(Updater(
+            currentVersion: '0',
+            settings: File(p.join(temp.path, 'updates.json')),
+            downloads: Directory(p.join(temp.path, 'updates')))),
       ],
       child: RepaintBoundary(key: boundary, child: const ScanitApp()),
     ));
