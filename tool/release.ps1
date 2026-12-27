@@ -5,6 +5,8 @@
 #   3. Commit, push, and run:  powershell -ExecutionPolicy Bypass -File tool\release.ps1
 #   4. Try the files from the draft, then publish it on GitHub. Installed apps
 #      offer the update within a day.
+#   5. Then put the new version in the links in docs\index.html, commit and push.
+#      The page finds new versions by itself; the links are its fallback.
 #
 # -BuildOnly makes the files in build\release without uploading anything.
 param([switch]$BuildOnly, [string]$Flutter = 'D:\dev\flutter\bin\flutter.bat')
