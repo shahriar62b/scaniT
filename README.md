@@ -210,4 +210,4 @@ Open an issue before starting a large change. Keep pull requests small, and do n
 
 ## License
 
-Intended for release under the MIT License. Add a `LICENSE` file before publishing.
+Free and open source under the [MIT License](LICENSE).
