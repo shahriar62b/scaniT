@@ -1,8 +1,19 @@
+<img src="design/logo/logo.png" width="96" alt="scaniT logo">
+
 # scaniT
 
 A free, offline document scanner for Android, iOS, Windows, macOS and Linux. Take a photo of a document or import an image, straighten and clean it up, and save it as a PDF or JPG.
 
 No account, ads, watermark, page limit or cloud upload. Your scans stay on your device.
+
+## Install
+
+Get the latest version from the [releases page](https://github.com/shahriar62b/scaniT/releases/latest):
+
+- **Android 7 or newer, 64-bit:** open the `.apk` file on your phone and allow installing from your browser when asked
+- **Windows 10 or 11:** run `windows-setup.exe`. It is not signed with a paid certificate, so Windows may warn you: choose **More info**, then **Run anyway**
+
+scaniT tells you when a new version is out, shows what changed, and installs it if you agree.
 
 > **Status: version 1 is written and runs on Windows.** It also builds, installs and starts on Android, but its features are not tested there yet. The other platforms have not been built. The [roadmap](#roadmap) shows what is done.
 
@@ -146,13 +157,15 @@ lib/
 │   ├── document/         # page list and reordering
 │   ├── library/          # saved documents and search
 │   ├── export/           # PDF, JPG, share, print
-│   └── lock/             # app lock screen
+│   ├── lock/             # app lock screen
+│   └── update/           # update banner and changelog
 ├── services/
 │   ├── app_lock.dart
 │   ├── card_layout.dart
 │   ├── image_processor.dart
 │   ├── export_service.dart
-│   └── storage_service.dart
+│   ├── storage_service.dart
+│   └── updater.dart
 └── data/                 # database and models
 test/
 ```
@@ -179,7 +192,7 @@ Uninstalling the app can delete this folder, so export anything important first.
 
 - No analytics, tracking, accounts or servers
 - Camera permission is used only for scanning
-- Release builds should not request Android's `INTERNET` permission
+- The internet is used only to look for new versions on GitHub, once a day, and to download one if you agree. It sends nothing about you or your documents, and you can turn it off in the menu
 - Documents leave the device only when you share or export them
 
 Scans are not encrypted by the app in version 1. The app lock keeps people out of the app but does not encrypt the files. They rely on your device's own lock and encryption.
@@ -190,9 +203,13 @@ Scans are not encrypted by the app in version 1. The app lock keeps people out o
 - [ ] **2. Scanning:** corner detection and perspective correction are done; camera capture is written but needs testing on a phone
 - [x] **3. Clean-up:** filters, rotation, shadow removal
 - [x] **4. Library:** saved documents, search, rename, share, print
-- [ ] **5. Desktop:** drag and drop and keyboard shortcuts are done; installers are not
+- [ ] **5. Desktop:** drag and drop, keyboard shortcuts and a Windows installer are done; macOS and Linux packages are not
 - [ ] **6. OCR:** English and Bangla text, searchable PDFs
 - [ ] **7. Extras:** merge and split, signatures, backup (app lock is done)
+
+## Releasing
+
+The steps are at the top of [tool/release.ps1](tool/release.ps1). The script needs the signing key, which is not in this repository.
 
 ## Testing
 
