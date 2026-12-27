@@ -27,6 +27,6 @@ Future<void> main() async {
       repositoryProvider.overrideWithValue(repository),
       appLockProvider.overrideWithValue(lock),
     ],
-    child: const LocalScanApp(),
+    child: const ScanitApp(),
   ));
 }

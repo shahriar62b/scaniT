@@ -83,7 +83,7 @@ class _CameraScreenState extends State<CameraScreen>
       await controller?.dispose();
       if (!mounted) return;
       setState(() => _error = e.code.startsWith('CameraAccess')
-          ? 'LocalScan needs the camera to scan. Allow camera access in your '
+          ? 'scaniT needs the camera to scan. Allow camera access in your '
               "device's settings, or import a photo instead."
           : 'The camera could not be opened. ${e.description ?? ''}');
     } finally {

@@ -67,7 +67,7 @@ void main() {
         appLockProvider
             .overrideWithValue(AppLock(File(p.join(temp.path, 'app_lock')))),
       ],
-      child: RepaintBoundary(key: boundary, child: const LocalScanApp()),
+      child: RepaintBoundary(key: boundary, child: const ScanitApp()),
     ));
     final startup = Stopwatch()..start();
     await waitFor(find.text('No documents yet'));

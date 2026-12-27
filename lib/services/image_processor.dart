@@ -10,7 +10,7 @@ import 'card_layout.dart';
 class ImageDecodeException implements Exception {
   const ImageDecodeException();
   @override
-  String toString() => 'This file is not an image LocalScan can read.';
+  String toString() => 'This file is not an image scaniT can read.';
 }
 
 /// OpenCV image processing. The public methods run in a background isolate.

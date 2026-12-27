@@ -8,7 +8,7 @@ import 'package:local_auth/local_auth.dart';
 enum AuthResult { success, failed, notSetUp }
 
 /// Asks the device to confirm its owner: fingerprint, face, or the device's
-/// own PIN, pattern or password. LocalScan never sees or stores any of them.
+/// own PIN, pattern or password. scaniT never sees or stores any of them.
 class DeviceAuthenticator {
   const DeviceAuthenticator();
 
@@ -45,7 +45,7 @@ class AppLock extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   /// Time away before the app locks. Long enough to pick a photo or share a
-  /// file, which also put LocalScan in the background.
+  /// file, which also put scaniT in the background.
   static const grace = Duration(seconds: 60);
 
   final File _flag;
@@ -59,7 +59,7 @@ class AppLock extends ChangeNotifier with WidgetsBindingObserver {
   bool get enabled => _enabled;
   bool get locked => _locked;
 
-  /// Whether this platform has a device lock LocalScan can use.
+  /// Whether this platform has a device lock scaniT can use.
   static bool get available => !Platform.isLinux;
 
   Future<void> unlock() async {

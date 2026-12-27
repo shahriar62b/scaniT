@@ -1,4 +1,4 @@
-# LocalScan
+# scaniT
 
 A free, offline document scanner for Android, iOS, Windows, macOS and Linux. Take a photo of a document or import an image, straighten and clean it up, and save it as a PDF or JPG.
 
@@ -8,7 +8,7 @@ No account, ads, watermark, page limit or cloud upload. Your scans stay on your 
 
 ## Why
 
-Most scanner apps put basic features behind a subscription, stamp a watermark on exports, or upload documents to a server. LocalScan does the same job locally, with every feature unlocked.
+Most scanner apps put basic features behind a subscription, stamp a watermark on exports, or upload documents to a server. scaniT does the same job locally, with every feature unlocked.
 
 ## Features
 
@@ -25,7 +25,7 @@ Most scanner apps put basic features behind a subscription, stamp a watermark on
 - **Library:** name, search, rename and delete saved documents
 - **Share and print:** send PDFs or JPGs to WhatsApp, Messenger, Drive or any other app through the system share sheet, or print them
 - **Camera help:** tap to focus, and a warning when a photo looks blurry
-- **App lock:** optional, using the device's fingerprint, face or PIN. LocalScan locks after a minute away
+- **App lock:** optional, using the device's fingerprint, face or PIN. scaniT locks after a minute away
 
 ### Later
 
@@ -133,6 +133,8 @@ flutter build linux --release     # on Linux
 To install on your own Android phone, copy over `build/app/outputs/flutter-apk/app-release.apk` and open it. No Play Store account is needed.
 
 ## Project structure
+
+The code still uses the project's first name, `localscan`, for the Dart package and the app ID `com.shahriar.localscan`. Changing the app ID would make phones treat updates as a different app.
 
 ```text
 lib/

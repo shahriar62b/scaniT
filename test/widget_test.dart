@@ -33,7 +33,7 @@ Future<void> _pumpLibrary(WidgetTester tester, List<DocumentSummary> items,
           .overrideWithValue(lock ?? AppLock(File('no_such_folder/app_lock'))),
       libraryProvider.overrideWith((ref) => Stream.value(items)),
     ],
-    child: const LocalScanApp(),
+    child: const ScanitApp(),
   ));
   await tester.pumpAndSettle();
 }
@@ -61,14 +61,14 @@ void main() {
         File('${temp.path}/app_lock')..createSync(), authenticator: auth);
     await _pumpLibrary(tester, [_summary('My NID', 2)], lock: lock);
     expect(auth.asked, 1, reason: 'asks without a tap');
-    expect(find.text('LocalScan is locked'), findsOneWidget);
+    expect(find.text('scaniT is locked'), findsOneWidget);
     expect(find.text('My NID'), findsNothing);
     expect(await lock.didPopRoute(), isTrue);
 
     auth.result = AuthResult.success;
     await tester.tap(find.text('Unlock'));
     await tester.pumpAndSettle();
-    expect(find.text('LocalScan is locked'), findsNothing);
+    expect(find.text('scaniT is locked'), findsNothing);
     expect(find.text('My NID'), findsOneWidget);
     expect(await lock.didPopRoute(), isFalse);
   });

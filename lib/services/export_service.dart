@@ -31,7 +31,7 @@ class ExportService {
             pw.MemoryImage(recompressSync(
                 await File(path).readAsBytes(), options.quality)),
         ];
-        final doc = pw.Document(title: title, creator: 'LocalScan');
+        final doc = pw.Document(title: title, creator: 'scaniT');
         switch (layout) {
           case DocumentLayout.pages:
             for (final image in images) {

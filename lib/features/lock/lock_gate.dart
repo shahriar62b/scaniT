@@ -52,7 +52,7 @@ class _LockScreenState extends ConsumerState<_LockScreen> {
             Icon(Icons.lock_outline,
                 size: 64, color: Theme.of(context).colorScheme.primary),
             const SizedBox(height: 16),
-            Text('LocalScan is locked',
+            Text('scaniT is locked',
                 style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 24),
             FilledButton(

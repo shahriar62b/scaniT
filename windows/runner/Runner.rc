@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.shahriar" "\0"
-            VALUE "FileDescription", "LocalScan" "\0"
+            VALUE "FileDescription", "scaniT" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "localscan" "\0"
+            VALUE "InternalName", "scaniT" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.shahriar. All rights reserved." "\0"
-            VALUE "OriginalFilename", "localscan.exe" "\0"
-            VALUE "ProductName", "LocalScan" "\0"
+            VALUE "OriginalFilename", "scaniT.exe" "\0"
+            VALUE "ProductName", "scaniT" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

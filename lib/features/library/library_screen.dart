@@ -65,7 +65,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         context,
         switch (result) {
           AuthResult.success => lock.enabled
-              ? 'App lock is on. LocalScan locks after a minute away.'
+              ? 'App lock is on. scaniT locks after a minute away.'
               : 'App lock is off',
           AuthResult.notSetUp =>
             "Set up a screen lock or fingerprint in your device's settings "
@@ -86,7 +86,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         primaryKey(LogicalKeyboardKey.keyF): _searchFocus.requestFocus,
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('LocalScan'), actions: [
+        appBar: AppBar(title: const Text('scaniT'), actions: [
           if (AppLock.available)
             PopupMenuButton<VoidCallback>(
               tooltip: 'Settings',
@@ -262,7 +262,7 @@ class _DocumentCard extends ConsumerWidget {
                             title: 'Delete document?',
                             message:
                                 '"${doc.name}" and its original photos will be '
-                                'deleted from LocalScan. This cannot be undone.',
+                                'deleted from scaniT. This cannot be undone.',
                             action: 'Delete')) {
                           await repo.deleteDocument(doc.id);
                         }

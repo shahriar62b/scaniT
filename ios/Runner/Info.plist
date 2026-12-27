@@ -7,13 +7,13 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>LocalScan</string>
+	<string>scaniT</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>LocalScan saves exported images to your photo library.</string>
+	<string>scaniT saves exported images to your photo library.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>LocalScan uses Face ID to unlock your documents.</string>
+	<string>scaniT uses Face ID to unlock your documents.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>LocalScan uses the camera to scan documents.</string>
+	<string>scaniT uses the camera to scan documents.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

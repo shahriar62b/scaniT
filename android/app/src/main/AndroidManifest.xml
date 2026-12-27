@@ -3,12 +3,12 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" tools:replace="android:required" />
 
-    <!-- Added by the camera plugin for video. LocalScan only takes photos. -->
+    <!-- Added by the camera plugin for video. scaniT only takes photos. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
 
     <!-- allowBackup is off so that scans are never uploaded to a cloud backup. -->
     <application
-        android:label="LocalScan"
+        android:label="scaniT"
         android:allowBackup="false"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

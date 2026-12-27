@@ -82,7 +82,7 @@ class _ExportSheetState extends ConsumerState<ExportSheet> {
 
   Future<String?> _saveToGallery(List<File> images) async {
     if (!await Gal.hasPermission() && !await Gal.requestPermission()) {
-      return 'LocalScan is not allowed to add photos to the gallery';
+      return 'scaniT is not allowed to add photos to the gallery';
     }
     for (final image in images) {
       await Gal.putImage(image.path);
