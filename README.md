@@ -8,7 +8,7 @@ No account, ads, watermark, page limit or cloud upload. Your scans stay on your 
 
 ## Install
 
-Get the latest version from the [releases page](https://github.com/shahriar62b/scaniT/releases/latest):
+Download it from **[shahriar62b.github.io/scaniT](https://shahriar62b.github.io/scaniT/)**, or from the [releases page](https://github.com/shahriar62b/scaniT/releases/latest):
 
 - **Android 7 or newer, 64-bit:** open the `.apk` file on your phone and allow installing from your browser when asked
 - **Windows 10 or 11:** run `windows-setup.exe`. It is not signed with a paid certificate, so Windows may warn you: choose **More info**, then **Run anyway**
@@ -174,6 +174,7 @@ test/                     # unit and widget tests
 integration_test/         # end-to-end test
 tool/                     # Windows installer and release script
 design/logo/              # logo, and the script that draws every icon
+docs/                     # download page, served by GitHub Pages
 ```
 
 Run image processing in a background isolate so the interface stays responsive.

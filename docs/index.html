@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scaniT: free document scanner for Android and Windows</title>
+<meta name="description" content="Scan documents to PDF or JPG. No ads, watermark, account or subscription, and your scans stay on your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shahriar62b.github.io/scaniT/">
+<meta property="og:title" content="scaniT: free document scanner">
+<meta property="og:description" content="Scan documents to PDF or JPG on Android and Windows. No ads, watermark, account or subscription.">
+<meta property="og:image" content="https://shahriar62b.github.io/scaniT/logo.png">
+<meta name="theme-color" content="#0d2b33">
+<link rel="icon" href="logo.svg">
+<style>
+  :root { --night: #0d2b33; --deep: #12232a; --paper: #f6f1e4; --mint: #7fe0d2; --beam: #ff5a3c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--night); color: var(--paper); font: 1.0625rem/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+  #inapp { background: var(--mint); color: var(--deep); padding: 1rem 0; }
+  #inapp p { margin: 0 0 .75rem; }
+  #inapp .btn { background: var(--deep); color: var(--paper); margin: 0 .5rem .25rem 0; padding: .6rem 1rem; font-size: 1rem; }
+  header { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; padding: 3.5rem 0; }
+  header img { width: 100%; max-width: 19rem; height: auto; justify-self: center; }
+  .name { font: 700 1.25rem ui-monospace, Consolas, monospace; color: var(--mint); margin: 0 0 .75rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; }
+  header p { max-width: 34rem; margin: 0 0 1.5rem; }
+  .btn { display: inline-block; border: 0; border-radius: 4px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .get { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .get .btn { flex: 1 1 13rem; padding: .9rem 1.25rem; background: var(--paper); color: var(--deep); }
+  .get .btn.main { background: var(--beam); order: -1; }
+  .get small { display: block; font-weight: 400; }
+  .note { font-size: .95rem; margin: 1rem 0 0 !important; }
+  main { background: var(--paper); color: var(--deep); border-top: 8px solid var(--beam); padding: 3rem 0; }
+  h2 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 1rem; }
+  section + section { margin-top: 3rem; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
+  ul, ol { margin: 0; padding-left: 1.25rem; } li { margin-bottom: .5rem; }
+  h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  footer { padding: 2rem 0; } footer a { margin-right: 1.25rem; }
+  [hidden] { display: none !important; }
+  @media (max-width: 44rem) {
+    header { grid-template-columns: 1fr; padding: 1.75rem 0 2.5rem; gap: 1.25rem; }
+    header img { width: 7rem; justify-self: start; order: -1; }
+    .cols { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="inapp" hidden><div class="wrap">
+  <p><strong>Downloads may not work inside this app.</strong> Open this page in your browser first.</p>
+  <a class="btn" id="chrome" hidden href="intent://shahriar62b.github.io/scaniT/#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a>
+  <button class="btn" id="copy" type="button">Copy link</button>
+</div></div>
+
+<div class="wrap"><header>
+  <div>
+    <p class="name">scaniT</p>
+    <h1>Scan documents without paying for it</h1>
+    <p>Turn a photo of any page into a clean PDF or JPG. No ads, watermark, account or subscription. Your scans stay on your device.</p>
+    <div class="get">
+      <a class="btn main" id="android" href="https://github.com/shahriar62b/scaniT/releases/download/v1.0.0/scaniT-1.0.0-android.apk">Download for Android<small>Android 7 or newer, 64-bit</small></a>
+      <a class="btn" id="windows" href="https://github.com/shahriar62b/scaniT/releases/download/v1.0.0/scaniT-1.0.0-windows-setup.exe">Download for Windows<small>Windows 10 or 11</small></a>
+    </div>
+    <p class="note" id="iphone" hidden><strong>On an iPhone?</strong> scaniT doesn't run there yet. A web version is planned.</p>
+    <p class="note"><span id="version">Version 1.0.0</span>. Free and open source.</p>
+  </div>
+  <img src="logo.svg" width="304" height="304" alt="scaniT logo: a page with a barcode turning into pixels under a scan beam">
+</header></div>
+
+<main><div class="wrap">
+  <section>
+    <h2>How to install</h2>
+    <div class="cols">
+      <div><h3>Android</h3><ol>
+        <li>Tap <strong>Download for Android</strong> and open the file when it finishes.</li>
+        <li>If your phone asks, allow your browser to install apps, then go back.</li>
+        <li>Tap <strong>Install</strong>.</li>
+      </ol></div>
+      <div><h3>Windows</h3><ol>
+        <li>Click <strong>Download for Windows</strong> and run the file.</li>
+        <li>If Windows warns about an unknown publisher, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        <li>Follow the installer.</li>
+      </ol></div>
+    </div>
+    <p>These messages appear because scaniT isn't in an app store and has no paid certificate. <a href="https://github.com/shahriar62b/scaniT">The code is public</a>, so anyone can check it.</p>
+  </section>
+  <section>
+    <h2>What it does</h2>
+    <div class="cols">
+      <ul>
+        <li>Finds the page edges and straightens your photo</li>
+        <li>Removes shadows and sharpens text</li>
+        <li>Puts both sides of an ID card on one page</li>
+        <li>Combines many pages into one PDF</li>
+      </ul>
+      <ul>
+        <li>Saves as PDF or JPG</li>
+        <li>Shares to WhatsApp, Messenger, Drive and other apps</li>
+        <li>Locks with your fingerprint, face or PIN</li>
+        <li>Tells you when a new version is out</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <h2>Your documents stay yours</h2>
+    <p>scaniT has no server to upload to. It goes online only to look for new versions on GitHub, and you can turn that off. Documents leave your device only when you share or export them.</p>
+  </section>
+</div></main>
+
+<footer><div class="wrap">
+  <a href="https://github.com/shahriar62b/scaniT/releases/latest">What's new</a>
+  <a href="https://github.com/shahriar62b/scaniT/issues">Report a problem</a>
+  <a href="https://github.com/shahriar62b/scaniT">Source code</a>
+</div></footer>
+
+<script>
+  const $ = (id) => document.getElementById(id), ua = navigator.userAgent;
+  const android = /Android/i.test(ua);
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (/Windows/i.test(ua)) { $('android').classList.remove('main'); $('windows').classList.add('main'); }
+  $('iphone').hidden = !ios;
+  // Messenger, Facebook, Instagram and others open links in their own browser.
+  if (/FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|; wv\)/i.test(ua)) { $('inapp').hidden = false; $('chrome').hidden = !android; }
+  $('copy').onclick = async () => {
+    const link = 'https://shahriar62b.github.io/scaniT/';
+    try { await navigator.clipboard.writeText(link); }
+    catch { const t = document.createElement('textarea'); t.value = link; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+    $('copy').textContent = 'Link copied';
+  };
+  // Point the buttons at the newest release. The links above still work without this.
+  fetch('https://api.github.com/repos/shahriar62b/scaniT/releases/latest').then((r) => r.ok ? r.json() : null).then((release) => {
+    if (!release) return;
+    const find = (end) => release.assets.find((a) => a.name.endsWith(end));
+    const apk = find('-android.apk'), exe = find('-windows-setup.exe');
+    if (!apk || !exe) return;
+    $('android').href = apk.browser_download_url; $('windows').href = exe.browser_download_url;
+    $('version').textContent = 'Version ' + release.tag_name.replace(/^v/, '');
+  }).catch(() => {});
+</script>
+</body>
+</html>
