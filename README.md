@@ -2,6 +2,8 @@
 
 # scaniT
 
+[![Downloads](https://img.shields.io/github/downloads/shahriar62b/scaniT/total)](https://github.com/shahriar62b/scaniT/releases/latest)
+
 A free, offline document scanner for Android and Windows. Take a photo of a document or import an image, straighten and clean it up, and save it as a PDF or JPG.
 
 No account, ads, watermark, page limit or cloud upload. Your scans stay on your device.
