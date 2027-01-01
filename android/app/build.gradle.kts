@@ -59,10 +59,16 @@ android {
 
 // Releases are built for 64-bit and 32-bit ARM. Many low-cost phones run 32-bit
 // Android even on a 64-bit processor. Some plugins also add libraries for x86,
-// which would let the app install on devices where it cannot start.
+// which would let the app install on devices where it cannot start. The same
+// goes for the one left out of a smaller APK, made with --target-platform.
+val targetPlatforms = (findProperty("target-platform") as String?)?.split(",")
+val unusedLibraries = listOf("lib/x86/**", "lib/x86_64/**") +
+    mapOf("android-arm" to "lib/armeabi-v7a/**", "android-arm64" to "lib/arm64-v8a/**")
+        .filterKeys { targetPlatforms != null && it !in targetPlatforms }.values
+
 androidComponents {
     onVariants(selector().withBuildType("release")) { variant ->
-        variant.packaging.jniLibs.excludes.addAll("lib/x86/**", "lib/x86_64/**")
+        variant.packaging.jniLibs.excludes.addAll(unusedLibraries)
     }
 }
 

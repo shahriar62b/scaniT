@@ -54,12 +54,15 @@ void main() {
     await temp.delete(recursive: true);
   });
 
-  Updater create([String version = '1.1.0']) => Updater(
+  Updater create(
+          [String version = '1.1.0',
+          List<String> suffixes = const ['-android.apk']]) =>
+      Updater(
       currentVersion: version,
       settings: File('${temp.path}/updates.json'),
       downloads: Directory('${temp.path}/downloads'),
       api: Uri.parse('http://127.0.0.1:$port/latest'),
-      suffix: '-android.apk',
+      suffixes: suffixes,
       now: () => now);
 
   test('compares versions by number', () {
@@ -73,6 +76,23 @@ void main() {
     expect((await create().check())!.version, '1.2.0');
     expect(await create('1.2.0').check(), isNull);
     expect(await create('1.3.0').check(), isNull);
+  });
+
+  test('prefers the small file for the processor, if there is one', () async {
+    const names = ['-android-arm64.apk', '-android.apk'];
+    expect((await create('1.1.0', names).check())!.fileName,
+        'scaniT-1.2.0-android.apk');
+    final assets = release['assets'] as List;
+    for (final kind in ['arm32', 'arm64']) {
+      assets.add(<String, Object>{
+        ...assets[1] as Map<String, Object>,
+        'name': 'scaniT-1.2.0-android-$kind.apk',
+      });
+    }
+    expect((await create('1.1.0', names).check())!.fileName,
+        'scaniT-1.2.0-android-arm64.apk');
+    // What version 1.0.1 looks for.
+    expect((await create().check())!.fileName, 'scaniT-1.2.0-android.apk');
   });
 
   test('nothing published, or an unfinished upload, is not an error', () async {

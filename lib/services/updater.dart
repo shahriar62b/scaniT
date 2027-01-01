@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ffi' show Abi;
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
@@ -24,24 +25,27 @@ class Release {
   final int size;
   final String sha256;
 
-  /// Reads GitHub's answer. Returns null if the release has no complete file
-  /// ending in [suffix], for example while it is still being uploaded.
-  static Release? parse(Map<String, dynamic> json, String suffix) {
+  /// Reads GitHub's answer and picks the file for this device: the first of
+  /// [suffixes] that the release has. Returns null if it has none complete,
+  /// for example while it is still being uploaded.
+  static Release? parse(Map<String, dynamic> json, List<String> suffixes) {
     final version = (json['tag_name'] as String).replaceFirst('v', '');
-    for (final asset in json['assets'] as List) {
-      final name = asset['name'] as String;
-      final digest = asset['digest'] as String? ?? '';
-      if (name.endsWith(suffix) &&
-          asset['state'] == 'uploaded' &&
-          digest.startsWith('sha256:')) {
-        return Release(
-          version: version,
-          notes: json['body'] as String? ?? '',
-          fileName: p.basename(name),
-          url: Uri.parse(asset['browser_download_url'] as String),
-          size: asset['size'] as int,
-          sha256: digest.substring(7).toLowerCase(),
-        );
+    for (final suffix in suffixes) {
+      for (final asset in json['assets'] as List) {
+        final name = asset['name'] as String;
+        final digest = asset['digest'] as String? ?? '';
+        if (name.endsWith(suffix) &&
+            asset['state'] == 'uploaded' &&
+            digest.startsWith('sha256:')) {
+          return Release(
+            version: version,
+            notes: json['body'] as String? ?? '',
+            fileName: p.basename(name),
+            url: Uri.parse(asset['browser_download_url'] as String),
+            size: asset['size'] as int,
+            sha256: digest.substring(7).toLowerCase(),
+          );
+        }
       }
     }
     return null;
@@ -76,13 +80,12 @@ class Updater extends ChangeNotifier {
     required this._settings,
     required this._downloads,
     Uri? api,
-    String? suffix,
+    List<String>? suffixes,
     DateTime Function()? now,
   })  : _api = api ??
             Uri.parse(
                 'https://api.github.com/repos/shahriar62b/scaniT/releases/latest'),
-        _suffix = suffix ??
-            (Platform.isAndroid ? '-android.apk' : '-windows-setup.exe'),
+        _suffixes = suffixes ?? _deviceSuffixes,
         _now = now ?? DateTime.now {
     try {
       final saved = jsonDecode(_settings.readAsStringSync()) as Map;
@@ -100,11 +103,20 @@ class Updater extends ChangeNotifier {
   /// Other platforms cannot install a downloaded file.
   static bool get supported => Platform.isAndroid || Platform.isWindows;
 
+  /// The small file for this phone's processor, or the one for all phones.
+  static List<String> get _deviceSuffixes => Platform.isAndroid
+      ? [
+          if (Abi.current() == Abi.androidArm64) '-android-arm64.apk',
+          if (Abi.current() == Abi.androidArm) '-android-arm32.apk',
+          '-android.apk',
+        ]
+      : const ['-windows-setup.exe'];
+
   final String currentVersion;
   final File _settings;
   final Directory _downloads;
   final Uri _api;
-  final String _suffix;
+  final List<String> _suffixes;
   final DateTime Function() _now;
   bool _automatic = true;
   String? _skipped;
@@ -185,7 +197,7 @@ class Updater extends ChangeNotifier {
         await _save();
         if (response.statusCode == 404) return null; // nothing published yet
         final release =
-            Release.parse(jsonDecode(body) as Map<String, dynamic>, _suffix);
+            Release.parse(jsonDecode(body) as Map<String, dynamic>, _suffixes);
         return release != null && isNewer(release.version, currentVersion)
             ? release
             : null;

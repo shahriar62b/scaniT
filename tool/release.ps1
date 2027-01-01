@@ -37,8 +37,17 @@ if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory $out | Out-Null
 
 Invoke-Step 'Tests' { & $Flutter test -r failures-only }
-Invoke-Step 'Android' { & $Flutter build apk --release --target-platform android-arm,android-arm64 }
-Copy-Item build\app\outputs\flutter-apk\app-release.apk "$out\scaniT-$version-android.apk"
+# One file for every phone, and a smaller one for each kind of processor. The
+# updater in the app picks by these names, so do not change them.
+$apks = [ordered]@{
+    'android'       = 'android-arm,android-arm64'
+    'android-arm64' = 'android-arm64'
+    'android-arm32' = 'android-arm'
+}
+foreach ($name in $apks.Keys) {
+    Invoke-Step $name { & $Flutter build apk --release --target-platform $apks[$name] }
+    Copy-Item build\app\outputs\flutter-apk\app-release.apk "$out\scaniT-$version-$name.apk"
+}
 Invoke-Step 'Windows' { & $Flutter build windows --release }
 $redist = Get-ChildItem "${env:ProgramFiles(x86)}\Microsoft Visual Studio\*\*\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" -Directory |
     Sort-Object FullName | Select-Object -Last 1
@@ -54,6 +63,6 @@ if ($BuildOnly) { return }
 $notesFile = Join-Path $out 'notes.md'
 [IO.File]::WriteAllText($notesFile, $notes)
 Invoke-Step 'Draft release' {
-    gh release create "v$version" "$out\scaniT-$version-android.apk" "$out\scaniT-$version-windows-setup.exe" `
+    gh release create "v$version" (Get-ChildItem $out -Include *.apk, *.exe -Recurse).FullName `
         --draft --target main --title "scaniT $version" --notes-file $notesFile
 }
