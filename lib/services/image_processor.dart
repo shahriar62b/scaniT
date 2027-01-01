@@ -24,6 +24,10 @@ class ImageProcessor {
   Future<Corners> detectCorners(Uint8List image) =>
       Isolate.run(() => detectCornersSync(image));
 
+  /// A smaller copy of a photo, still good for printing at A4 size.
+  Future<Uint8List> compact(Uint8List image) =>
+      Isolate.run(() => _encode(_shrink(_decode(image), 2600), 85));
+
   /// Warps, filters and rotates [image] and returns it as a JPEG. With
   /// [maxSide] the photo is shrunk first, which is much faster for previews.
   Future<Uint8List> process(

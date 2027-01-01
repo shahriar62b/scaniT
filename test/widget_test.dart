@@ -10,6 +10,7 @@ import 'package:localscan/data/document_repository.dart';
 import 'package:localscan/data/models.dart';
 import 'package:localscan/features/editor/corner_editor.dart';
 import 'package:localscan/services/app_lock.dart';
+import 'package:localscan/services/storage_manager.dart';
 import 'package:localscan/services/updater.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,6 +30,17 @@ class _FakeUpdater extends Fake with ChangeNotifier implements Updater {
   }
 }
 
+class _FakeStorage extends StorageManager {
+  _FakeStorage()
+      : super(root: Directory('none'), settings: File('none/settings.json'));
+  int temporary = 12400000;
+  @override
+  Future<StorageUse> measure() async =>
+      (scans: 85000000, temporary: temporary);
+  @override
+  Future<void> cleanNow() async => temporary = 0;
+}
+
 class _FakeRepository extends Fake implements DocumentRepository {}
 
 DocumentSummary _summary(String name, int pages) {
@@ -40,13 +52,14 @@ DocumentSummary _summary(String name, int pages) {
 }
 
 Future<void> _pumpLibrary(WidgetTester tester, List<DocumentSummary> items,
-    {AppLock? lock, Updater? updater}) async {
+    {AppLock? lock, Updater? updater, StorageManager? space}) async {
   await tester.pumpWidget(ProviderScope(
     overrides: [
       repositoryProvider.overrideWithValue(_FakeRepository()),
       appLockProvider
           .overrideWithValue(lock ?? AppLock(File('no_such_folder/app_lock'))),
       updaterProvider.overrideWithValue(updater ?? _FakeUpdater()),
+      storageManagerProvider.overrideWithValue(space ?? _FakeStorage()),
       libraryProvider.overrideWith((ref) => Stream.value(items)),
     ],
     child: const ScanitApp(),
@@ -109,6 +122,24 @@ void main() {
     await tester.tap(find.text('Skip this version'));
     await tester.pumpAndSettle();
     expect(find.text('scaniT 1.1.0 is available'), findsNothing);
+  });
+
+  testWidgets('settings show and free up storage', (tester) async {
+    await _pumpLibrary(tester, []);
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('App lock'), findsOneWidget);
+    expect(find.text('85.0 MB'), findsOneWidget);
+    expect(find.text('12.4 MB'), findsOneWidget);
+    await tester.tap(find.text('Free up space'));
+    await tester.pumpAndSettle();
+    expect(find.text('12.4 MB freed. Your scans are untouched.'), findsOneWidget);
+    expect(find.text('0 MB'), findsOneWidget);
+    expect(
+        tester
+            .widget<TextButton>(find.widgetWithText(TextButton, 'Free up space'))
+            .onPressed,
+        isNull);
   });
 
   testWidgets('search filters by name', (tester) async {

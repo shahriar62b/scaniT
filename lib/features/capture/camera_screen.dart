@@ -106,7 +106,10 @@ class _CameraScreenState extends State<CameraScreen>
                 'and tap the page to focus.',
             action: 'Retake',
             cancel: 'Keep it');
-        if (!mounted || retake) return;
+        if (!mounted || retake) {
+          _discard([photo.path]);
+          return;
+        }
       }
       if (!mounted) return;
       _photos.add(photo.path);
@@ -172,7 +175,15 @@ class _CameraScreenState extends State<CameraScreen>
             action: 'Discard')) {
       return;
     }
+    _discard(_photos);
     if (mounted) Navigator.pop(context, const <String>[]);
+  }
+
+  /// The camera saves photos in the cache. Unwanted ones must not stay there.
+  void _discard(List<String> paths) {
+    for (final path in paths) {
+      unawaited(File(path).delete().then<void>((_) {}, onError: (_) {}));
+    }
   }
 
   String get _title => switch (widget.type) {

@@ -13,6 +13,7 @@ import 'package:localscan/data/models.dart';
 import 'package:localscan/features/editor/corner_editor.dart';
 import 'package:localscan/services/app_lock.dart';
 import 'package:localscan/services/export_service.dart';
+import 'package:localscan/services/storage_manager.dart';
 import 'package:localscan/services/storage_service.dart';
 import 'package:localscan/services/updater.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,8 +34,12 @@ void main() {
     // Never touches the user's real library.
     final temp = await Directory.systemTemp.createTemp('localscan_e2e');
     final storage = StorageService(temp);
+    final space = StorageManager(
+        root: temp, settings: File(p.join(temp.path, 'settings.json')));
     final repo = DocumentRepository(
-        db: AppDatabase.open(storage.databaseFile), storage: storage);
+        db: AppDatabase.open(storage.databaseFile),
+        storage: storage,
+        space: space);
 
     Future<void> shot(String name) async {
       if (_screenshots.isEmpty) return;
@@ -71,6 +76,7 @@ void main() {
             currentVersion: '0',
             settings: File(p.join(temp.path, 'updates.json')),
             downloads: Directory(p.join(temp.path, 'updates')))),
+        storageManagerProvider.overrideWithValue(space),
       ],
       child: RepaintBoundary(key: boundary, child: const ScanitApp()),
     ));
@@ -149,6 +155,23 @@ void main() {
 
     await tester.tapAt(const Offset(20, 20));
     await waitFor(find.text('Page size'), gone: true);
+    await tester.pageBack();
+    await waitFor(find.byTooltip('Settings'));
+
+    // Cleaning removes the exported PDF and nothing else.
+    final exports = Directory(p.join(temp.path, 'documents', id, 'exports'));
+    expect(exports.listSync(), isNotEmpty);
+    await tester.tap(find.byTooltip('Settings'));
+    await waitFor(find.text('Free up space'));
+    await tester.pump(const Duration(seconds: 1));
+    await shot('8_settings');
+    await tester.tap(find.text('Free up space'));
+    await waitFor(find.textContaining('Your scans are untouched'));
+    expect(exports.listSync(), isEmpty);
+    for (final page in await repo.db.getPages(id)) {
+      expect(await repo.originalOf(page).exists(), isTrue);
+      expect(await repo.processedOf(page).exists(), isTrue);
+    }
     await tester.pageBack();
     await waitFor(find.byTooltip('Document options'));
     await tester.tap(find.byTooltip('Document options'));

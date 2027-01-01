@@ -6,6 +6,7 @@ import 'package:uuid/uuid.dart';
 
 import '../services/export_service.dart';
 import '../services/image_processor.dart';
+import '../services/storage_manager.dart';
 import '../services/storage_service.dart';
 import 'database.dart';
 import 'models.dart';
@@ -17,17 +18,19 @@ class DocumentRepository {
   DocumentRepository({
     required this.db,
     required this.storage,
+    this.space,
     this.processor = const ImageProcessor(),
     this.exporter = const ExportService(),
   });
 
   final AppDatabase db;
   final StorageService storage;
+  final StorageManager? space;
   final ImageProcessor processor;
   final ExportService exporter;
 
   static const _uuid = Uuid();
-  
+
   /// Cards start unfiltered: they are colourful and carry a portrait, which
   /// the clean-up for white paper would distort.
   static ScanFilter defaultFilter(DocumentLayout layout) =>
@@ -92,16 +95,25 @@ class DocumentRepository {
       }
     }
     await db.touch(documentId);
+    await space?.discard(imagePaths);
     return failed;
   }
 
   Future<({String original, String processed, Corners corners})> _importImage(
       String documentId, String path, ScanFilter filter) async {
-    final bytes = await File(path).readAsBytes();
+    var bytes = await File(path).readAsBytes();
+    var extension = p.extension(path).toLowerCase();
+    if (space?.compactOriginals ?? false) {
+      final smaller = await processor.compact(bytes);
+      if (smaller.length < bytes.length) {
+        bytes = smaller;
+        extension = '.jpg';
+      }
+    }
     final corners = await processor.detectCorners(bytes);
     final result =
         await processor.process(bytes, corners: corners, filter: filter);
-    final original = '${_uuid.v4()}${p.extension(path).toLowerCase()}';
+    final original = '${_uuid.v4()}$extension';
     await storage.write(storage.original(documentId, original), bytes);
     return (
       original: original,
@@ -158,6 +170,7 @@ class DocumentRepository {
           corners: Value(files.corners.encode()),
           rotation: const Value(0),
         ));
+    await space?.discard([imagePath]);
     await storage.deleteQuietly(originalOf(page));
     await storage.deleteQuietly(processedOf(page));
   }

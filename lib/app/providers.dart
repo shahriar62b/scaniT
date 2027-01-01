@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/database.dart';
 import '../data/document_repository.dart';
 import '../services/app_lock.dart';
+import '../services/storage_manager.dart';
 import '../services/updater.dart';
 
 /// Overridden in `main` once the storage folder is known.
@@ -15,6 +16,9 @@ final appLockProvider = Provider<AppLock>(
 
 final updaterProvider = Provider<Updater>(
     (ref) => throw UnimplementedError('Override updaterProvider'));
+
+final storageManagerProvider = Provider<StorageManager>(
+    (ref) => throw UnimplementedError('Override storageManagerProvider'));
 
 final libraryProvider = StreamProvider<List<DocumentSummary>>(
     (ref) => ref.watch(repositoryProvider).db.watchLibrary());
