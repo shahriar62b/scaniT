@@ -12,7 +12,7 @@ No account, ads, watermark, page limit or cloud upload. Your scans stay on your 
 
 Download it from **[shahriar62b.github.io/scaniT](https://shahriar62b.github.io/scaniT/)**, or from the [releases page](https://github.com/shahriar62b/scaniT/releases/latest):
 
-- **Android 7 or newer:** open the `.apk` file on your phone and allow installing from your browser when asked
+- **Android 7 or newer:** open the `.apk` file on your phone and allow installing from your browser when asked. The `android.apk` file works on every phone; `arm64` (most phones) and `arm32` (older and low-cost phones) are smaller
 - **Windows 10 or 11:** run `windows-setup.exe`. It is not signed with a paid certificate, so Windows may warn you: choose **More info**, then **Run anyway**
 - **iPhone:** not available yet. A web version is planned
 
@@ -40,6 +40,7 @@ Most scanner apps put basic features behind a subscription, stamp a watermark on
 - **Share and print:** send PDFs or JPGs to WhatsApp, Messenger, Drive or any other app through the system share sheet, or print them
 - **Camera help:** tap to focus, and a warning when a photo looks blurry
 - **App lock:** optional, using the device's fingerprint, face or PIN. scaniT locks after a minute away
+- **Small footprint:** temporary files are removed automatically, and the settings show how much space scaniT uses. New photos can be stored smaller
 - **Updates:** a quiet notice in the app when a new version is out, with its changelog
 
 ### Later
@@ -163,12 +164,14 @@ lib/
 │   ├── library/          # saved documents and search
 │   ├── export/           # PDF, JPG, share, print
 │   ├── lock/             # app lock screen
+│   ├── settings/         # settings screen
 │   └── update/           # update banner and changelog
 ├── services/
 │   ├── app_lock.dart
 │   ├── card_layout.dart
 │   ├── image_processor.dart
 │   ├── export_service.dart
+│   ├── storage_manager.dart
 │   ├── storage_service.dart
 │   └── updater.dart
 └── data/                 # database and models
@@ -192,7 +195,7 @@ documents/
 └── <document-id>/
     ├── originals/        # untouched photos
     ├── processed/        # cropped and filtered pages
-    └── exports/          # generated PDFs and JPGs
+    └── exports/          # generated PDFs and JPGs, removed after a day
 ```
 
 Uninstalling the app can delete this folder, so export anything important first.
@@ -201,7 +204,7 @@ Uninstalling the app can delete this folder, so export anything important first.
 
 - No analytics, tracking, accounts or servers
 - Camera permission is used only for scanning
-- The internet is used only to look for new versions on GitHub, once a day, and to download one if you agree. It sends nothing about you or your documents, and you can turn it off in the menu
+- The internet is used only to look for new versions on GitHub, once a day, and to download one if you agree. It sends nothing about you or your documents, and you can turn it off in the settings
 - Documents leave the device only when you share or export them
 
 Scans are not encrypted by the app in version 1. The app lock keeps people out of the app but does not encrypt the files. They rely on your device's own lock and encryption.

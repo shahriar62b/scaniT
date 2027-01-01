@@ -64,6 +64,7 @@
       <a class="btn main" id="android" href="https://github.com/shahriar62b/scaniT/releases/download/v1.0.1/scaniT-1.0.1-android.apk">Download for Android<small>Android 7 or newer</small></a>
       <a class="btn" id="windows" href="https://github.com/shahriar62b/scaniT/releases/download/v1.0.1/scaniT-1.0.1-windows-setup.exe">Download for Windows<small>Windows 10 or 11</small></a>
     </div>
+    <p class="note" id="small" hidden>Short on space or data? Get the smaller Android file for <a id="arm64">64-bit phones</a> (most phones) or <a id="arm32">32-bit phones</a>. If one won't install, use the big button.</p>
     <p class="note" id="iphone" hidden><strong>On an iPhone?</strong> scaniT doesn't run there yet. A web version is planned.</p>
     <p class="note"><span id="version">Version 1.0.1</span>. Free and open source.</p>
   </div>
@@ -137,6 +138,8 @@
     const apk = find('-android.apk'), exe = find('-windows-setup.exe');
     if (!apk || !exe) return;
     $('android').href = apk.browser_download_url; $('windows').href = exe.browser_download_url;
+    const arm64 = find('-android-arm64.apk'), arm32 = find('-android-arm32.apk');
+    if (arm64 && arm32) { $('arm64').href = arm64.browser_download_url; $('arm32').href = arm32.browser_download_url; $('small').hidden = false; }
     $('version').textContent = 'Version ' + release.tag_name.replace(/^v/, '');
   }).catch(() => {});
 </script>

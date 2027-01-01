@@ -2,6 +2,13 @@
 
 Each version's section is shown inside the app when it offers the update.
 
+## 1.0.2
+
+- Uses less storage: leftover camera photos and old exports are now removed by themselves. Your scans are never touched
+- New settings screen, which also shows how much space scaniT uses
+- Option to store new photos smaller
+- Updates are about half the size from the next version on
+
 ## 1.0.1
 
 - Now also installs on phones with 32-bit Android, including some Samsung Galaxy A models
